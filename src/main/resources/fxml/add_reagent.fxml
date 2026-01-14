@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controllers.AddReagentController"
+      spacing="10" style="-fx-padding: 20;">
+
+    <Label text="📝 Добавление/редактирование реактива"
+           style="-fx-font-size: 16pt; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <!-- Основной контейнер с горизонтальной компоновкой -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+        <!-- Левая колонка: Основные поля -->
+        <VBox spacing="10" prefWidth="350">
+            <Label text="Основная информация" style="-fx-font-weight: bold; -fx-font-size: 12pt;"/>
+
+            <GridPane hgap="10" vgap="8">
+                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="idField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           prefWidth="200"/>
+
+                <Label text="Название *:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="200"/>
+
+                <Label text="Химическая формула:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="formulaField" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200"/>
+
+                <Label text="Категория:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="categoryComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="200"/>
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="Количество и стоимость" style="-fx-font-weight: bold; -fx-font-size: 12pt;"/>
+
+            <GridPane hgap="10" vgap="8">
+                <Label text="Количество *:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <HBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <TextField fx:id="quantityField" prefWidth="120"/>
+                    <ComboBox fx:id="unitComboBox" prefWidth="70"/>
+                </HBox>
+
+                <Label text="Цена *:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="priceField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="120"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Средняя колонка: Даты и поставщик -->
+        <VBox spacing="10" prefWidth="300">
+            <Label text="Даты и поставщик" style="-fx-font-weight: bold; -fx-font-size: 12pt;"/>
+
+            <GridPane hgap="10" vgap="8">
+                <Label text="Дата поступления:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="arrivalDatePicker" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+
+                <Label text="Срок годности:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="expiryDatePicker" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+
+                <Label text="Место хранения:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="storageComboBox" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="150"/>
+
+                <Label text="Поставщик:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="supplierComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="150"/>
+            </GridPane>
+
+            <Separator/>
+
+            <!-- Категория выбирается автоматически, но покажем ее -->
+            <Label text="Выбранная категория:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="categoryLabel" text="ХИМИЧЕСКИЙ"
+                   style="-fx-font-size: 14pt; -fx-text-fill: #2196F3; -fx-font-weight: bold;"
+                   alignment="CENTER" prefWidth="280">
+                <padding>
+                    <Insets top="5" bottom="5"/>
+                </padding>
+            </Label>
+        </VBox>
+
+        <!-- Правая колонка: Специфические параметры -->
+        <VBox spacing="10" prefWidth="400">
+            <Label text="Специфические параметры" style="-fx-font-weight: bold; -fx-font-size: 12pt;"/>
+
+            <!-- Химические реактивы -->
+            <VBox fx:id="chemicalPanel" spacing="8"
+                  style="-fx-padding: 10; -fx-border-color: #4CAF50; -fx-border-width: 2; -fx-border-radius: 5;">
+                <Label text="Химические реактивы" style="-fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                <GridPane hgap="10" vgap="5">
+                    <Label text="Концентрация (%):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="concentrationField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+
+                    <Label text="Чистота:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="purityComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+
+                    <Label text="Класс опасности:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="hazardComboBox" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="150"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Биологические реактивы -->
+            <VBox fx:id="biologicalPanel" spacing="8"
+                  style="-fx-padding: 10; -fx-border-color: #2196F3; -fx-border-width: 2; -fx-border-radius: 5;">
+                <Label text="Биологические реактивы" style="-fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+                <GridPane hgap="10" vgap="5">
+                    <Label text="Источник организма:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="organismField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+
+                    <Label text="Температура хранения:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="temperatureComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+
+                    <Label text="Стерильный:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <CheckBox fx:id="sterileCheckBox" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Расходные материалы -->
+            <VBox fx:id="consumablePanel" spacing="8"
+                  style="-fx-padding: 10; -fx-border-color: #FF9800; -fx-border-width: 2; -fx-border-radius: 5;">
+                <Label text="Расходные материалы" style="-fx-font-weight: bold; -fx-text-fill: #FF9800;"/>
+                <GridPane hgap="10" vgap="5">
+                    <Label text="Материал:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="materialField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+
+                    <Label text="Размер:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="sizeField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+
+                    <Label text="Одноразовый:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <CheckBox fx:id="disposableCheckBox" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+        </VBox>
+
+    </HBox>
+
+    <Separator/>
+
+    <!-- Кнопки внизу -->
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="* - обязательные для заполнения поля"
+               style="-fx-text-fill: #F44336; -fx-font-style: italic;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Отмена" fx:id="cancelButton" onAction="#handleCancel"
+                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20 8 20;"/>
+        <Button text="Сохранить" fx:id="saveButton" onAction="#handleSave"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20 8 20;"/>
+    </HBox>
+
+</VBox>

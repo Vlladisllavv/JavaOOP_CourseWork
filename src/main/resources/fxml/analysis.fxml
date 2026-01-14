@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controllers.AnalysisController"
+      spacing="10" style="-fx-padding: 20;">
+
+    <Label text="📈 Анализ данных реактивов"
+           style="-fx-font-size: 18pt; -fx-font-weight: bold;"/>
+
+    <TabPane fx:id="analysisTabPane" VBox.vgrow="ALWAYS">
+
+        <!-- Вкладка 1: Взвешенные показатели -->
+        <Tab fx:id="weightedTab" text="Эффективность использования">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <!-- Блок с объяснением расчета -->
+                <TitledPane text="❓ Как рассчитывается эффективность использования?"
+                            style="-fx-background-color: #e3f2fd; -fx-border-color: #2196F3;"
+                            collapsible="true">
+                    <VBox spacing="5" style="-fx-padding: 10;">
+                        <Label text="Формула расчета оценки эффективности:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+                        <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                            Оценка = (Вес срока годности × 40%) + (Вес стоимости × 30%) + (Вес количества × 30%)
+
+                            Где:
+                            • Вес срока годности: от 0 до 1 (1 - свежий, 0 - просроченный)
+                            • Вес стоимости: нормализованная стоимость (общая стоимость / 10000₽)
+                            • Вес количества: 1 - (остаток / 1000 единиц)
+
+                            Цель: Выявить реактивы, требующие повышенного внимания
+                            (просроченные, дорогие или с малым остатком)
+                        </TextArea>
+                    </VBox>
+                </TitledPane>
+
+                <Label text="Оценка эффективности использования реактивов (0-100 баллов)"
+                       style="-fx-font-weight: bold;"/>
+                <HBox spacing="20" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="weightedTable" prefWidth="300">
+                        <columns>
+                            <TableColumn fx:id="reagentNameColumn" text="Реактив" prefWidth="150"/>
+                            <TableColumn fx:id="scoreColumn" text="Оценка" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                    <BarChart fx:id="weightedChart" prefWidth="400" prefHeight="300">
+                        <xAxis>
+                            <CategoryAxis label="Реактивы"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Оценка" upperBound="100"/>
+                        </yAxis>
+                    </BarChart>
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!-- Вкладка 2: Прогнозирование -->
+        <Tab fx:id="predictionTab" text="Прогнозирование расхода">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <!-- Блок с объяснением прогнозирования -->
+                <TitledPane text="❓ Как рассчитывается прогноз расхода?"
+                            style="-fx-background-color: #e8f5e9; -fx-border-color: #4CAF50;"
+                            collapsible="true">
+                    <VBox spacing="5" style="-fx-padding: 10;">
+                        <Label text="Метод расчета прогноза:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #2E7D32;"/>
+                        <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                            Прогноз = Текущий остаток - (Средний дневной расход × Количество дней)
+
+                            Алгоритм:
+                            1. Рассчитывается средний дневной расход:
+                            Средний расход = Начальное количество / Дней с поступления
+                            2. Если данных меньше 30 дней - прогноз не рассчитывается
+                            3. Прогнозируемый остаток не может быть отрицательным
+
+                            Условия:
+                            • Используются данные только за последние 30+ дней
+                            • Предполагается постоянная скорость расхода
+                            • Прогноз обновляется при изменении слайдера
+                        </TextArea>
+                    </VBox>
+                </TitledPane>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Прогноз на:"/>
+                    <Slider fx:id="daysSlider" min="7" max="365" value="30"
+                            blockIncrement="7" majorTickUnit="30" showTickLabels="true"
+                            showTickMarks="true" prefWidth="200"/>
+                    <Label fx:id="daysLabel" text="30 дней" style="-fx-font-weight: bold;"/>
+                </HBox>
+                <Label text="Ожидаемое количество через указанное время:"
+                       style="-fx-font-weight: bold;"/>
+                <TableView fx:id="predictionTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="predNameColumn" text="Реактив" prefWidth="200"/>
+                        <TableColumn fx:id="predQuantityColumn" text="Остаток" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Вкладка 3: Кластеризация -->
+        <Tab fx:id="clusteringTab" text="Кластеризация">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <!-- Блок с объяснением кластеризации -->
+                <TitledPane text="❓ Как работает кластеризация по стоимости?"
+                            style="-fx-background-color: #fff3e0; -fx-border-color: #FF9800;"
+                            collapsible="true">
+                    <VBox spacing="5" style="-fx-padding: 10;">
+                        <Label text="Правила распределения по кластерам:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #EF6C00;"/>
+                        <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                            Реактивы распределяются по 3 кластерам стоимости:
+
+                            ВЫСОКАЯ СТОИМОСТЬ:
+                            • Общая стоимость > 10 000 ₽
+                            • Требуют строгого контроля и учета
+                            • Рекомендуется регулярная инвентаризация
+
+                            СРЕДНЯЯ СТОИМОСТЬ:
+                            • Общая стоимость от 1 000 до 10 000 ₽
+                            • Стандартный контроль использования
+                            • Плановые закупки
+
+                            НИЗКАЯ СТОИМОСТЬ:
+                            • Общая стоимость меньше 1 000 ₽
+                            • Минимальный контроль
+                            • Закупка по мере необходимости
+
+                            Цель: Оптимизация контроля и управления запасами
+                            в зависимости от финансовой значимости
+                        </TextArea>
+                    </VBox>
+                </TitledPane>
+
+                <Label text="Кластеризация реактивов по стоимости:"
+                       style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="clusteringTextArea" VBox.vgrow="ALWAYS"
+                          editable="false" style="-fx-font-family: monospace;"/>
+            </VBox>
+        </Tab>
+
+        <!-- Вкладка 4: Оптимизация закупок -->
+        <Tab fx:id="optimizationTab" text="Оптимизация закупок">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <!-- Блок с объяснением оптимизации -->
+                <TitledPane text="❓ Как рассчитывается оптимизация закупок?"
+                            style="-fx-background-color: #fce4ec; -fx-border-color: #E91E63;"
+                            collapsible="true">
+                    <VBox spacing="5" style="-fx-padding: 10;">
+                        <Label text="🛒 Алгоритм оптимизации закупок:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #C2185B;"/>
+                        <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                            Система рассчитывает рекомендации по закупкам по приоритетам:
+
+                            Высший приоритет:
+                            1. Просроченные реактивы (требуют немедленной замены)
+                            2. Реактивы с остатком ниже 1000 единиц
+
+                            Алгоритм расчета:
+                            1. Определяется нехватка: 1000 - текущий остаток
+                            2. Рассчитывается стоимость восполнения
+                            3. Распределяется бюджет по приоритетам
+                            4. Показывается что можно закупить в рамках бюджета
+
+                            Целевой остаток: 1000 единиц для каждого реактива
+                            Бюджет распределяется максимально эффективно
+                            Рекомендации обновляются при изменении бюджета
+                        </TextArea>
+                    </VBox>
+                </TitledPane>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Бюджет на закупки:"/>
+                    <TextField fx:id="budgetField" prefWidth="100"/>
+                    <Label text="₽"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Общая стоимость рекомендаций:"/>
+                    <Label fx:id="totalCostLabel" text="0 ₽" style="-fx-font-weight: bold;"/>
+                </HBox>
+                <Label text="Рекомендации по закупкам для поддержания оптимального запаса:"
+                       style="-fx-font-weight: bold;"/>
+                <TableView fx:id="optimizationTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="optNameColumn" text="Реактив" prefWidth="200"/>
+                        <TableColumn fx:id="optQuantityColumn" text="Рекомендуемое количество" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Вкладка 5: Анализ поставщиков -->
+        <Tab fx:id="suppliersTab" text="Анализ поставщиков">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <!-- Блок с объяснением анализа поставщиков -->
+                <TitledPane text="❓ Как оцениваются поставщики?"
+                            style="-fx-background-color: #f3e5f5; -fx-border-color: #9C27B0;"
+                            collapsible="true">
+                    <VBox spacing="5" style="-fx-padding: 10;">
+                        <Label text="Формула оценки поставщиков:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #7B1FA2;"/>
+                        <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                            Оценка поставщика = (10 000 / Средняя цена) × Количество товаров
+
+                            Критерии оценки:
+                            • Чем ниже средняя цена у поставщика - тем выше оценка
+                            • Чем больше ассортимент (количество разных реактивов) - тем выше оценка
+                            • Оценка учитывает и цену, и разнообразие предлагаемых товаров
+
+                            Интерпретация результатов:
+                            • Высокая оценка: Низкие цены + широкий ассортимент
+                            • Средняя оценка: Компромисс цены и ассортимента
+                            • Низкая оценка: Высокие цены или ограниченный выбор
+
+                            Рекомендация: Рассматривать поставщиков с оценкой выше 50
+                            как наиболее выгодных для сотрудничества
+                        </TextArea>
+                    </VBox>
+                </TitledPane>
+
+                <Label text="Оценка поставщиков (чем выше оценка, тем лучше):"
+                       style="-fx-font-weight: bold;"/>
+                <HBox spacing="20" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="suppliersTable" prefWidth="300">
+                        <columns>
+                            <TableColumn fx:id="supplierNameColumn" text="Поставщик" prefWidth="150"/>
+                            <TableColumn fx:id="supplierScoreColumn" text="Оценка" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                    <PieChart fx:id="suppliersChart" prefWidth="300" prefHeight="300"/>
+                </HBox>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+
+    <!-- Кнопки -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Экспорт анализа" onAction="#handleExportAnalysis"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Закрыть" onAction="#handleClose"
+                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

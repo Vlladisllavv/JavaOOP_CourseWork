@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.AddDocumentController" prefWidth="700" prefHeight="600">
+    <top>
+        <VBox spacing="10">
+            <Label text="Создание документа" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+            <Separator />
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="100" />
+                    <ColumnConstraints prefWidth="200" />
+                    <ColumnConstraints />
+                </columnConstraints>
+
+                <rowConstraints>
+                    <RowConstraints prefHeight="30" />
+                    <RowConstraints prefHeight="30" />
+                    <RowConstraints prefHeight="30" />
+                </rowConstraints>
+
+                <Label text="Тип документа:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="documentTypeComboBox" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Дата документа:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <DatePicker fx:id="documentDatePicker" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Описание:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextArea fx:id="descriptionArea" prefHeight="60" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                          GridPane.columnSpan="2" wrapText="true" />
+            </GridPane>
+
+            <Separator />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <Label text="Добавление позиций" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="250" />
+                    <ColumnConstraints prefWidth="100" />
+                    <ColumnConstraints prefWidth="80" />
+                    <ColumnConstraints />
+                </columnConstraints>
+
+                <rowConstraints>
+                    <RowConstraints prefHeight="30" />
+                </rowConstraints>
+
+                <Label text="Реактив:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="reagentComboBox" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Количество:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="quantityField" prefWidth="80" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+            </GridPane>
+
+            <HBox spacing="10">
+                <Label fx:id="availableLabel" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="addItemButton" text="Добавить позицию" onAction="#handleAddItem"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+            </HBox>
+
+            <TableView fx:id="itemsTable" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="reagentColumn" text="Реактив" prefWidth="300" />
+                    <TableColumn fx:id="quantityColumn" text="Количество" prefWidth="100" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Label fx:id="totalItemsLabel" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="removeItemButton" text="Удалить выбранную" onAction="#handleRemoveItem"
+                        style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="10">
+            <Separator />
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="saveButton" text="Сохранить документ" onAction="#handleSave"
+                        style="-fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white;"
+                        prefWidth="150" />
+                <Button fx:id="cancelButton" text="Отмена" onAction="#handleCancel" />
+            </HBox>
+        </VBox>
+    </bottom>
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+</BorderPane>

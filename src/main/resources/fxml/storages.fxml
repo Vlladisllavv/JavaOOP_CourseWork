@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controllers.StorageController"
+      spacing="10" style="-fx-padding: 20;">
+
+    <Label text="🏪 Управление складами"
+           style="-fx-font-size: 16pt; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <!-- Панель поиска -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Поиск:"/>
+        <TextField fx:id="searchField" promptText="Поиск по названию или расположению..."
+                   prefWidth="300"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ Добавить" onAction="#handleAddStorage"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="editButton" text="✏️ Редактировать" onAction="#handleEditStorage"
+                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="deleteButton" text="🗑️ Удалить" onAction="#handleDeleteStorage"
+                style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Таблица складов -->
+    <TableView fx:id="storageTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="nameColumn" text="Название" prefWidth="200"/>
+            <TableColumn fx:id="locationColumn" text="Расположение" prefWidth="150"/>
+            <TableColumn fx:id="temperatureColumn" text="Температура" prefWidth="150"/>
+            <TableColumn fx:id="capacityColumn" text="Вместимость" prefWidth="100"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+</VBox>

@@ -1,0 +1,366 @@
+/* Основные стили */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-base: #f0f0f0;
+    -fx-background: #f5f5f5;
+    -fx-text-fill: #333333;
+}
+
+/* Заголовки */
+.title {
+    -fx-font-size: 18pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.subtitle {
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+}
+
+/* Кнопки */
+.button {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 8 15 8 15;
+    -fx-cursor: hand;
+    -fx-text-fill: white;
+}
+
+.button-primary {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button-success {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button-warning {
+    -fx-background-color: #f39c12;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button:hover {
+    -fx-opacity: 0.9;
+}
+
+/* Таблицы */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+    -fx-text-fill: #333333;
+}
+
+.table-view .column-header {
+    -fx-background-color: #ecf0f1;
+    -fx-font-weight: bold;
+    -fx-border-color: #bdc3c7;
+    -fx-text-fill: #2c3e50;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #333333;
+    -fx-border-color: transparent;
+}
+
+/* Вкладки */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #ecf0f1;
+    -fx-text-fill: #333333;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #bdc3c7;
+    -fx-background-radius: 5 5 0 0;
+    -fx-padding: 5 15 5 15;
+    -fx-text-fill: #2c3e50;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab-label {
+    -fx-text-fill: inherit;
+}
+
+/* Панели и рамки */
+.panel {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+    -fx-padding: 10;
+    -fx-text-fill: #333333;
+}
+
+.warning-panel {
+    -fx-background-color: #fff3cd;
+    -fx-border-color: #ffeaa7;
+    -fx-border-radius: 5;
+    -fx-padding: 10;
+    -fx-text-fill: #856404;
+}
+
+.danger-panel {
+    -fx-background-color: #f8d7da;
+    -fx-border-color: #f5c6cb;
+    -fx-border-radius: 5;
+    -fx-padding: 10;
+    -fx-text-fill: #721c24;
+}
+
+.success-panel {
+    -fx-background-color: #d4edda;
+    -fx-border-color: #c3e6cb;
+    -fx-border-radius: 5;
+    -fx-padding: 10;
+    -fx-text-fill: #155724;
+}
+
+/* Поля ввода */
+.text-field, .combo-box, .date-picker, .text-area, .text-area .content {
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-border-color: #bdc3c7;
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+}
+
+.text-field:focused, .combo-box:focused, .date-picker:focused, .text-area:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(gaussian, rgba(52, 152, 219, 0.3), 5, 0.5, 0, 0);
+}
+
+/* Метки */
+.label {
+    -fx-text-fill: #333333;
+}
+
+.label-required {
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+}
+
+.label-success {
+    -fx-text-fill: #27ae60;
+    -fx-font-weight: bold;
+}
+
+.label-warning {
+    -fx-text-fill: #f39c12;
+    -fx-font-weight: bold;
+}
+
+.label-danger {
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+}
+
+/* Графики */
+.chart {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+}
+
+.chart-title {
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #333333;
+}
+
+/* Статус бар */
+.status-bar {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-padding: 5;
+}
+
+/* МЕНЮ - ИСПРАВЛЕНИЕ ДЛЯ ТЕМНОЙ ТЕМЫ */
+.menu-bar {
+    -fx-background-color: #2c3e50;
+}
+
+.menu-bar .menu {
+    -fx-text-fill: white;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: #34495e;
+}
+
+.menu-bar .menu:showing {
+    -fx-background-color: #34495e;
+}
+
+.menu-item {
+    -fx-background-color: white;
+    -fx-text-fill: #2c3e50;
+}
+
+.menu-item:hover {
+    -fx-background-color: #ecf0f1;
+}
+
+.menu-item .label {
+    -fx-text-fill: #2c3e50;
+}
+
+.context-menu {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-text-fill: #333333;
+}
+
+/* Разделители */
+.separator .line {
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Прогресс бар */
+.progress-bar {
+    -fx-accent: #3498db;
+}
+
+.progress-bar .track {
+    -fx-background-color: #ecf0f1;
+}
+
+/* Слайдеры */
+.slider .track {
+    -fx-background-color: #ecf0f1;
+}
+
+.slider .thumb {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 10;
+}
+
+/* Чекбоксы и радиокнопки */
+.check-box .box, .radio-button .radio {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+}
+
+.check-box:selected .mark, .radio-button:selected .dot {
+    -fx-background-color: #3498db;
+}
+
+.check-box .text, .radio-button .text {
+    -fx-text-fill: #333333;
+}
+
+/* Тулкиты */
+.tooltip {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 5;
+    -fx-background-radius: 3;
+}
+
+/* Комбобоксы */
+.combo-box .list-cell {
+    -fx-text-fill: #333333;
+    -fx-background-color: white;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: #333333;
+    -fx-background-color: white;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #ecf0f1;
+}
+
+/* Текстовые области */
+.text-area {
+    -fx-text-fill: #333333;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+}
+
+/* Списки */
+.list-view {
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+}
+
+.list-cell {
+    -fx-text-fill: #333333;
+    -fx-background-color: white;
+}
+
+.list-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.list-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* Ячейки таблиц */
+.table-cell {
+    -fx-text-fill: #333333;
+}
+
+/* Переопределение для темных элементов */
+.menu-bar > .container > .menu-button {
+    -fx-text-fill: white;
+}
+
+.menu-bar > .container > .menu-button > .label {
+    -fx-text-fill: white;
+}
+
+.menu-bar > .container > .menu-button:hover > .label {
+    -fx-text-fill: white;
+}
+
+.menu-bar > .container > .menu-button:showing > .label {
+    -fx-text-fill: white;
+}

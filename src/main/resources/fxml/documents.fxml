@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"> <!-- ДОБАВИТЬ ЭТУ СТРОЧКУ -->
+
+    <top>
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Документы" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Фильтр по типу:" />
+                <ComboBox fx:id="typeFilter" prefWidth="150" />
+            </HBox>
+            <Separator />
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="documentsTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="idColumn" text="№ документа" prefWidth="120" />
+                <TableColumn fx:id="typeColumn" text="Тип" prefWidth="100" />
+                <TableColumn fx:id="dateColumn" text="Дата" prefWidth="100" />
+                <TableColumn fx:id="descriptionColumn" text="Описание" prefWidth="200" />
+                <TableColumn fx:id="postedColumn" text="Проведен" prefWidth="80" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10">
+            <Separator />
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Добавить документ" onAction="#handleAddDocument"
+                        style="-fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white;" />
+                <Button fx:id="viewButton" text="Просмотреть" onAction="#handleViewDocument"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+                <Button fx:id="postButton" text="Провести" onAction="#handlePostDocument"
+                        style="-fx-background-color: #FF9800; -fx-text-fill: white;" />
+                <Button fx:id="deleteButton" text="Удалить" onAction="#handleDeleteDocument"
+                        style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+                <Button text="Закрыть" onAction="#handleClose" />
+            </HBox>
+        </VBox>
+    </bottom>
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+</BorderPane>

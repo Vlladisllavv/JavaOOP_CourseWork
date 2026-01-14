@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controllers.MainController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- Верхняя панель: Меню и заголовок -->
+    <top>
+        <VBox spacing="5">
+            <MenuBar>
+                <Menu text="Файл">
+                    <MenuItem text="Экспорт в CSV" onAction="#handleExportCSV"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Выход" onAction="#handleAbout"/>
+                </Menu>
+                <Menu text="Действия">
+                    <MenuItem text="Добавить реактив" onAction="#handleAddReagent"/>
+                    <MenuItem fx:id="editMenuItem" text="Редактировать" onAction="#handleEditReagent"/>
+                    <MenuItem fx:id="deleteMenuItem" text="Удалить" onAction="#handleDeleteReagent"/>
+                    <MenuItem fx:id="duplicateMenuItem" text="Создать копию" onAction="#handleDuplicateReagent"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Анализ данных" onAction="#handleShowAnalysis"/>
+                </Menu>
+                <!-- Новое меню для сущностей -->
+                <Menu text="Справочники">
+                    <MenuItem text="Поставщики" onAction="#handleManageSuppliers"/>
+                    <MenuItem text="Склады" onAction="#handleManageStorages"/>
+                </Menu>
+                <Menu text="Документы">
+                    <MenuItem text="Управление документами" onAction="#handleManageDocuments" />
+                </Menu>
+                <Menu text="Фильтры">
+                    <MenuItem text="Показать просроченные" onAction="#handleShowExpired"/>
+                    <MenuItem text="Показать заканчивающиеся" onAction="#handleShowLowStock"/>
+                    <MenuItem text="Сбросить фильтры" onAction="#handleResetFilters"/>
+                </Menu>
+                <Menu text="Справка">
+                    <MenuItem text="О программе" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox spacing="10" style="-fx-padding: 10; -fx-background-color: #e0e0e0;">
+                <Label text="📊 Учет реактивов в лаборатории"
+                       style="-fx-font-size: 18pt; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <!-- Кнопки действий -->
+                <Button text="➕ Добавить" onAction="#handleAddReagent"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button fx:id="editButton" text="✏️ Редактировать" onAction="#handleEditReagent"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button fx:id="deleteButton" text="🗑️ Удалить" onAction="#handleDeleteReagent"
+                        style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Центр: Таблица и графики (без изменений) -->
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.7">
+            <!-- Верхняя часть: Таблица -->
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <!-- Панель поиска и фильтров -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Поиск:"/>
+                    <TextField fx:id="searchField" promptText="Введите название, формулу или поставщика..."
+                               prefWidth="300"/>
+                    <Label text="Категория:"/>
+                    <ComboBox fx:id="categoryFilter" prefWidth="120"/>
+                    <Label text="Сортировка:"/>
+                    <ComboBox fx:id="sortComboBox" prefWidth="150"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="📈 Анализ" onAction="#handleShowAnalysis"
+                            style="-fx-background-color: #9C27B0; -fx-text-fill: white;"/>
+                </HBox>
+
+                <!-- Таблица реактивов -->
+                <TableView fx:id="reagentTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="nameColumn" text="Название" prefWidth="200"/>
+                        <TableColumn fx:id="formulaColumn" text="Формула" prefWidth="120"/>
+                        <TableColumn fx:id="quantityColumn" text="Количество" prefWidth="100"/>
+                        <TableColumn fx:id="expiryColumn" text="Срок годности" prefWidth="120"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+
+            </VBox>
+
+            <!-- Нижняя часть: Статистика и графики -->
+            <HBox spacing="20" style="-fx-padding: 20;">
+                <!-- Левая колонка: Статистика -->
+                <VBox spacing="15" prefWidth="300">
+                    <Label text="📈 Статистика" style="-fx-font-size: 16pt; -fx-font-weight: bold;"/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Всего реактивов:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="totalCountLabel" text="0" style="-fx-font-weight: bold;"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Общая стоимость:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="totalValueLabel" text="0 ₽" style="-fx-font-weight: bold;"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Просрочено:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="expiredCountLabel" text="0" style="-fx-font-weight: bold; -fx-text-fill: red;"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Заканчивается:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="lowStockLabel" text="0" style="-fx-font-weight: bold; -fx-text-fill: orange;"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Правая колонка: Графики -->
+                <VBox spacing="15" HBox.hgrow="ALWAYS">
+                    <Label text="📊 Распределение по категориям" style="-fx-font-size: 14pt;"/>
+                    <HBox spacing="20" HBox.hgrow="ALWAYS">
+                        <PieChart fx:id="categoryChart" prefWidth="300" prefHeight="200"/>
+                        <BarChart fx:id="expiryChart" prefWidth="400" prefHeight="200">
+                            <xAxis>
+                                <CategoryAxis label="Категории"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Количество"/>
+                            </yAxis>
+                        </BarChart>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </SplitPane>
+    </center>
+
+    <!-- Нижняя панель: Статус -->
+    <bottom>
+        <HBox style="-fx-background-color: #e0e0e0; -fx-padding: 5;" alignment="CENTER">
+            <Label text="Система учета реактивов"
+                   style="-fx-font-style: italic;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
